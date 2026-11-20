@@ -3,10 +3,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>개인정보처리방침 | 동네 상권 데이터</title>
 <meta name="description" content="이 사이트가 수집하는 정보, 쿠키와 광고 사용, 문의 방법을 안내합니다.">
-<link rel="canonical" href="https://blog.woolaps.uk/개인정보처리방침/">
+<link rel="canonical" href="https://woolaps.uk/개인정보처리방침/">
+<meta name="naver-site-verification" content="31aab6b5d0cce6a1e703d7cbe21cede6cfbeed36"><link rel="alternate" type="application/rss+xml" title="동네 상권 데이터" href="/feed.xml">
 <meta property="og:title" content="개인정보처리방침 | 동네 상권 데이터">
 <meta property="og:description" content="이 사이트가 수집하는 정보, 쿠키와 광고 사용, 문의 방법을 안내합니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://woolaps.uk/og-default.png">
+<meta property="og:site_name" content="동네맵">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2a6fdb">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
 :root{--bg:#fff;--fg:#1f2024;--mut:#6b7280;--line:#e5e7eb;--acc:#1f4d3a;--soft:#f6f7f9;
  --amber:#b45309;--gnbg:#f2f8f4}
@@ -20,7 +28,8 @@ header{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:26px}
 header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header .logo{font-weight:800;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.3px}
 header nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
-header nav a{color:var(--mut);text-decoration:none}
+header nav a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;
+ min-height:48px;padding:4px 2px}
 header nav a:hover{color:var(--acc)}
 h1{font-size:27px;line-height:1.34;margin:0 0 6px;letter-spacing:-.5px}
 .loc{color:var(--mut);font-size:14px;margin-bottom:22px}
@@ -39,15 +48,15 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .br{display:flex;align-items:center;gap:9px;margin:5px 0;font-size:14px}
 .br .k{width:118px;text-align:right;color:#33383f;flex:none}
 .br .t{flex:1;background:var(--soft);border-radius:4px;height:17px;overflow:hidden}
-.br .f{height:100%;background:var(--acc);border-radius:4px}
+.br .f{display:block;height:100%;background:var(--acc);border-radius:4px}
 .br .v{width:42px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:10px;
  padding:13px 15px;font-size:14px;margin:0 0 16px}
 .cta{border:2px solid var(--acc);border-radius:12px;padding:18px 20px;margin:28px 0;background:var(--gnbg)}
 .cta h3{font-size:20px;margin:0 0 8px;letter-spacing:-.4px}
 .cta p{font-size:14.5px;margin-bottom:10px}
-.cta .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;
- font-weight:700;padding:11px 22px;border-radius:9px;font-size:15px}
+.cta .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;
+ font-weight:700;padding:11px 22px;border-radius:9px;font-size:15px;min-height:48px;box-sizing:border-box}
 .cta .fine{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.55}
 .review{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mut);
  border:1px dashed var(--line);border-radius:9px;padding:9px 13px;margin:0 0 16px}
@@ -70,9 +79,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
  margin:26px 0;padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .share-bar .s-label{font-size:13px;color:var(--mut)}
 .share-bar .s-btns{display:flex;flex-wrap:wrap;gap:8px}
-.s-btn{border:1px solid var(--line);background:#fff;border-radius:999px;
+.s-btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;
  padding:7px 14px;font-size:13px;cursor:pointer;color:var(--fg);text-decoration:none;
- display:inline-block;transition:.15s}
+ display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+ box-sizing:border-box;transition:.15s}
 .s-btn:hover{border-color:var(--acc);color:var(--acc)}
 .news-bar{background:var(--soft);border:1px solid var(--line);border-radius:10px;
  padding:18px 20px;margin:26px 0}
@@ -82,10 +92,27 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
 .news-bar input[type=email]{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);
  border-radius:8px;font-size:14px;background:#fff;color:var(--fg)}
 .news-bar .btn{border:none;background:var(--acc);color:#fff;border-radius:8px;
- padding:9px 16px;font-size:14px;cursor:pointer}
+ padding:9px 16px;font-size:14px;cursor:pointer;min-height:48px;box-sizing:border-box}
 .news-msg{margin:10px 0 0;font-size:13px}
 .news-msg.ok{color:#1f8a4c}
 .news-msg.err{color:#c0392b}
+.sig-wrap{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 8px}
+.sig{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.sig .dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:6px}
+.sig.g .dot{background:#1b8a4b}.sig.y .dot{background:#c58a00}.sig.r .dot{background:#c0392b}
+.sig b{display:block;font-size:15px}.sig span{font-size:13.5px;color:var(--mut);line-height:1.6}
+.sig-rule{font-size:12px;color:var(--mut);margin:0 0 20px}
+.sp-row{display:grid;grid-template-columns:104px 1fr 54px;gap:8px;align-items:center;margin:8px 0;font-size:13.5px}
+.sp-track{position:relative;height:16px;background:var(--soft);border-radius:8px}
+.sp-fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.sp-fill.up{background:#ff8a3d}.sp-fill.dn{background:#8fb6f4}
+.sp-avg{position:absolute;left:25%;top:-4px;bottom:-4px;width:2px;background:var(--fg);opacity:.5}
+.sp-v{text-align:right;font-weight:700}
+.sp-axis{font-size:12px;color:var(--mut);margin:0 0 12px}
+.analysis{border:1px solid var(--line);border-radius:14px;padding:4px 18px 10px;margin:24px 0;background:var(--soft)}
+.analysis .a-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--acc);padding:12px 0 2px}
+.analysis h3{font-size:16.5px;margin:18px 0 6px;padding-left:10px;border-left:4px solid var(--acc);line-height:1.4}
+.analysis p{margin:0 0 10px;line-height:1.85;font-size:15.5px}
 @media(prefers-color-scheme:dark){
  :root{--bg:#17181b;--fg:#e6e7ea;--mut:#9aa0a6;--line:#2b2d33;--acc:#57d38c;--soft:#1d1f23;
   --gnbg:#16241c}
@@ -95,19 +122,43 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8415912347860146" crossorigin="anonymous"></script>
 </head><body>
 <header><div class="wrap">
-<a class="logo" href="/">동네 상권 데이터</a>
-<nav><a href="/지역/">전국 동네</a><a href="/방법론/">숫자 읽는 법</a><a href="https://hub.woolaps.uk/webhook/food-news">요식업 소식</a></nav>
+<a class="logo" href="/"><img src="/favicon.png" width="24" height="24" alt="" style="vertical-align:-5px;margin-right:6px;border-radius:6px">동네맵</a>
+<nav><a href="/지역/">전국 동네</a><a href="/비교/">동네 비교</a><a href="/계산기/손익분기/">손익분기 계산기</a><a href="/방법론/">숫자 읽는 법</a><a href="/소개/">소개·문의</a></nav>
 </div></header>
 <main class="wrap">
 <h1>개인정보처리방침</h1>
-<p class="loc">시행일자 2026-08-30</p>
+<p class="loc">시행일자 2026-11-12 (동네 한 줄 제보 항목 추가)</p>
 
-<h2>수집하는 정보</h2>
-<p>이 사이트는 회원가입·로그인이 없고, 방문자가 직접 입력해서 서버에 남기는 개인정보가 없습니다.
-문의를 이메일로 보내주시는 경우 그 이메일 내용(이메일 주소 포함)만 문의 응대 목적으로 확인합니다.</p>
+<h2>수집하는 정보와 목적</h2>
+<table>
+<tr><th>상황</th><th>항목</th><th>목적</th></tr>
+<tr><td>이메일 문의·정정 요청</td><td>이메일 주소, 문의 내용</td><td>문의 응대</td></tr>
+<tr><td>뉴스레터 구독</td><td>이메일 주소, 구독한 페이지 경로</td><td>소식 발송</td></tr>
+<tr><td>내 가게 진단 신청</td><td>이메일 주소, 신청서에 직접 입력하신 가게 정보</td><td>진단서 작성과 전달, 결제 확인</td></tr>
+<tr><td>동네 한 줄 제보</td><td>제보 내용(200자 이내), 제보한 동네와 페이지 경로. 이름·연락처는 받지 않습니다</td><td>사람이 확인한 뒤 해당 동네 해설에 익명으로 반영할지 판단</td></tr>
+<tr><td>동네 사장님 실측 모으기(선택)</td><td>동의하신 경우에만 동네·업종과 월세·객단가·하루 손님·영업 기간의 구간(예: 100~200만원). 상호·주소·이메일은 이 자료에 넣지 않습니다</td><td>같은 동네 참여자가 5명 이상일 때 구간 분포를 참여자에게만 메일로 알림. 응답이 5명 미만인 항목은 알리지 않습니다</td></tr><tr><td>후기 이벤트 참여</td><td>신청서의 후기 사용 동의, 보내 주신 후기 글</td><td>사이트·블로그에 익명으로 게시</td></tr>
+<tr><td>증빙 발행 요청</td><td>현금영수증은 휴대폰 번호, 세금계산서는 사업자등록번호·상호·대표자명·이메일</td><td>현금영수증·세금계산서 발행</td></tr>
+</table>
+<p>회원가입과 로그인은 없습니다. 방문 통계는 쿠키를 쓰지 않는 도구(Cloudflare Web Analytics)로 집계합니다.</p>
+
+<h2>보관과 파기</h2>
+<ul>
+<li>문의: 응대가 끝난 뒤 지체 없이 삭제합니다. 다만 분쟁 대응이 필요하면 그 기간 동안 보관합니다.</li>
+<li>뉴스레터: 구독 해지를 요청하시거나 발송을 중단할 때까지 보관한 뒤 삭제합니다.</li>
+<li>동네 사장님 실측(구간 값): 이름·연락처 없이 동네 단위 통계를 위해 보관하며, 참여를 그만두겠다고 알려 주시면 바로 삭제합니다. 진단 신청 정보가 삭제되면 구간 값과 신청자를 잇는 연결도 함께 사라집니다.</li><li>진단 신청: 진단서를 전달한 뒤 90일이 지나면 삭제합니다(3개월 추적은 추적 종료 후 90일). 결제(입금 확인)와 계약에 관한 기록은 전자상거래 관련 법령이 정한 기간 동안 보관합니다.</li>
+<li>동네 한 줄 제보: 확인한 뒤 반영하지 않기로 한 제보는 확인 후 지체 없이 삭제하고, 대기 중인 제보도 접수 후 6개월이 지나면 삭제합니다. 반영한 내용은 이름 없이 해설의 일부로 남으며, 삭제를 요청하시면 해당 문장을 내립니다. 제보에 개인정보(전화번호, 이름, 상호)를 적지 마세요. 적혀 있으면 반영하지 않고 삭제합니다.</li>
+<li>후기: 후기 이벤트에 동의하고 보내 주신 후기는 상호·연락처를 뺀 익명 글로 사이트·블로그에 게시하며, 삭제를 요청하시면 지체 없이 내립니다.</li>
+<li>증빙(세금계산서·현금영수증) 발행 정보: 세법 등 관련 법령이 정한 기간 동안 보관합니다.</li>
+</ul>
+
+<h2>처리 위탁과 제3자 제공</h2>
+<p>수집한 정보를 광고나 마케팅 목적으로 제3자에게 판매하거나 제공하지 않습니다. 사이트 호스팅과 방문 통계(Cloudflare), 신청 접수와 자동 처리(운영자가 직접 운영하는 서버), 이메일 발송(Google Gmail)을 이용하고, 세금계산서·현금영수증을 발행할 때는 발행 대행 사업자와 국세청 전송에 필요한 정보가 전달되며, 이 과정에서 정보가 해당 서비스에서 처리될 수 있습니다.</p>
+
+<h2>이용자의 권리</h2>
+<p>본인 정보의 열람·정정·삭제·처리정지를 이메일로 요청하실 수 있고, 확인 후 지체 없이 처리합니다.</p>
 
 <h2>쿠키와 광고</h2>
-<p>Google을 포함한 제3자 공급업체는 쿠키를 사용하여 사용자의 이전 사이트 방문 기록을 기반으로
+<p>Google 애드센스를 포함한 제3자 공급업체는 쿠키를 사용하여 사용자의 이전 사이트 방문 기록을 기반으로
 광고를 게재할 수 있습니다. 사용자는 <a href="https://adssettings.google.com/" rel="nofollow">Google 광고 설정</a>에서
 맞춤 광고를 위한 쿠키 사용을 해제할 수 있습니다.
 방문 통계 확인을 위해 쿠키를 사용하지 않는 분석 도구(Cloudflare Web Analytics)를 사용할 수 있습니다.</p>
@@ -117,7 +168,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
 연결된 외부 사이트의 개인정보 처리에는 이 방침이 적용되지 않습니다.</p>
 
 <h2>문의</h2>
-<p>개인정보 관련 문의는 아래 이메일로 연락해 주세요.</p>
+<p>개인정보 처리 책임자: 우랩(WOO LAP) 대표 김수민. 관련 문의와 열람·삭제 요청은 아래 이메일로 연락해 주세요.</p>
 <p><b>이메일</b> min12056132@gmail.com</p>
 
 <div class="cta">
@@ -128,7 +179,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
 <b>월 296만원, 1년이면 3,548만원</b>이 새고 있었습니다.</p>
 <p>매출·임대료·인건비·식자재 매입액만 넣으시면
 <b>어디서 얼마씩 새는지 항목별 금액으로</b> 나옵니다.</p>
-<a class="btn" href="https://hub.woolaps.uk/form/danggeun?tier=BASIC" rel="nofollow">내 가게 진단 신청</a>
+<a class="btn" href="https://hub.woolaps.uk/form/woolaps-diagnosis?tier=BASIC" rel="nofollow">내 가게 진단 신청</a>
+<div class="fine"><b>가격</b> 베이직 2만원 · 프리미엄 5만원 · 3개월 추적 10만원. 이 사이트에서는 결제하지 않습니다. 접수하시면 확인 메일에 무통장 입금 계좌를 안내해 드리고(현금영수증 발급 가능), 질문지 제출과 입금 확인이 끝난 날부터 영업일 기준 베이직 3일·프리미엄 5일 안에 운영자가 검토한 진단서를 보내 드립니다.</div>
 <div class="fine">위 숫자는 20석 한식집을 가정해 계산 엔진으로 돌린 예시입니다. 가게마다 결과가 다릅니다.</div>
 </div>
 
@@ -191,7 +243,7 @@ function woolapsSubscribe(ev){
   }).then(function(res){
     msg.hidden = false;
     if(res.ok && res.data && res.data.ok){
-      msg.textContent = '구독 신청 완료! 확인 메일을 보내드렸어요.';
+      msg.textContent = '구독 신청이 접수되었습니다. 새 소식이 있을 때 알려드릴게요.';
       msg.className = 'news-msg ok';
       form.hidden = true;
     } else {
@@ -210,10 +262,12 @@ function woolapsSubscribe(ev){
 </script>
 </main>
 <footer><div class="wrap">
-<b>자료 출처</b> 소상공인시장진흥공단 상가(상권)정보 · 카카오 로컬 (공개 데이터)<br>
+<b>자료 출처</b> 소상공인시장진흥공단 상가(상권)정보 (공공데이터포털) · 행정안전부 주민등록 인구통계 · 서울 동네는 서울 열린데이터광장 상권분석서비스<br>
 공개 집계만 사용하며 특정 매장의 정보는 담지 않습니다.
 숫자는 원자료 갱신 주기에 따라 실제와 차이가 있을 수 있습니다.<br>
 문의 · 정정 요청을 받습니다. 잘못된 숫자를 알려주시면 고치겠습니다.<br>
-<a href="/소개/">사이트 소개·문의</a> · <a href="/개인정보처리방침/">개인정보처리방침</a> · <a href="https://hub.woolaps.uk/webhook/food-news">요식업 소식</a>
+<a href="/소개/">사이트 소개·문의</a> · <a href="/개인정보처리방침/">개인정보처리방침</a><br>
+우랩(WOO LAP) · 대표 김수민 · 사업자등록번호 517-28-01947 · 통신판매업 신고번호 2026-김해장유-0314
 </div></footer>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}</script>
 </body></html>

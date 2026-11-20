@@ -28,7 +28,8 @@ header{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:26px}
 header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header .logo{font-weight:800;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.3px}
 header nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
-header nav a{color:var(--mut);text-decoration:none}
+header nav a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;
+ min-height:48px;padding:4px 2px}
 header nav a:hover{color:var(--acc)}
 h1{font-size:27px;line-height:1.34;margin:0 0 6px;letter-spacing:-.5px}
 .loc{color:var(--mut);font-size:14px;margin-bottom:22px}
@@ -54,8 +55,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cta{border:2px solid var(--acc);border-radius:12px;padding:18px 20px;margin:28px 0;background:var(--gnbg)}
 .cta h3{font-size:20px;margin:0 0 8px;letter-spacing:-.4px}
 .cta p{font-size:14.5px;margin-bottom:10px}
-.cta .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;
- font-weight:700;padding:11px 22px;border-radius:9px;font-size:15px}
+.cta .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;
+ font-weight:700;padding:11px 22px;border-radius:9px;font-size:15px;min-height:48px;box-sizing:border-box}
 .cta .fine{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.55}
 .review{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mut);
  border:1px dashed var(--line);border-radius:9px;padding:9px 13px;margin:0 0 16px}
@@ -80,7 +81,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
 .share-bar .s-btns{display:flex;flex-wrap:wrap;gap:8px}
 .s-btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;
  padding:7px 14px;font-size:13px;cursor:pointer;color:var(--fg);text-decoration:none;
- display:inline-block;transition:.15s}
+ display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+ box-sizing:border-box;transition:.15s}
 .s-btn:hover{border-color:var(--acc);color:var(--acc)}
 .news-bar{background:var(--soft);border:1px solid var(--line);border-radius:10px;
  padding:18px 20px;margin:26px 0}
@@ -90,7 +92,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
 .news-bar input[type=email]{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);
  border-radius:8px;font-size:14px;background:#fff;color:var(--fg)}
 .news-bar .btn{border:none;background:var(--acc);color:#fff;border-radius:8px;
- padding:9px 16px;font-size:14px;cursor:pointer}
+ padding:9px 16px;font-size:14px;cursor:pointer;min-height:48px;box-sizing:border-box}
 .news-msg{margin:10px 0 0;font-size:13px}
 .news-msg.ok{color:#1f8a4c}
 .news-msg.err{color:#c0392b}

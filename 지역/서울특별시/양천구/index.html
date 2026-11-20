@@ -3,10 +3,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서울특별시 양천구 동네별 상권 | 동네 상권 데이터</title>
 <meta name="description" content="서울특별시 양천구 안 동네별 음식점 수와 업종 분포입니다.">
-<link rel="canonical" href="https://blog.woolaps.uk/지역/서울특별시/양천구/">
+<link rel="canonical" href="https://woolaps.uk/지역/서울특별시/양천구/">
+<meta name="naver-site-verification" content="31aab6b5d0cce6a1e703d7cbe21cede6cfbeed36"><link rel="alternate" type="application/rss+xml" title="동네 상권 데이터" href="/feed.xml">
 <meta property="og:title" content="서울특별시 양천구 동네별 상권 | 동네 상권 데이터">
 <meta property="og:description" content="서울특별시 양천구 안 동네별 음식점 수와 업종 분포입니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://woolaps.uk/og-default.png">
+<meta property="og:site_name" content="동네맵">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2a6fdb">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
 :root{--bg:#fff;--fg:#1f2024;--mut:#6b7280;--line:#e5e7eb;--acc:#1f4d3a;--soft:#f6f7f9;
  --amber:#b45309;--gnbg:#f2f8f4}
@@ -20,7 +28,8 @@ header{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:26px}
 header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header .logo{font-weight:800;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.3px}
 header nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
-header nav a{color:var(--mut);text-decoration:none}
+header nav a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;
+ min-height:48px;padding:4px 2px}
 header nav a:hover{color:var(--acc)}
 h1{font-size:27px;line-height:1.34;margin:0 0 6px;letter-spacing:-.5px}
 .loc{color:var(--mut);font-size:14px;margin-bottom:22px}
@@ -39,15 +48,15 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .br{display:flex;align-items:center;gap:9px;margin:5px 0;font-size:14px}
 .br .k{width:118px;text-align:right;color:#33383f;flex:none}
 .br .t{flex:1;background:var(--soft);border-radius:4px;height:17px;overflow:hidden}
-.br .f{height:100%;background:var(--acc);border-radius:4px}
+.br .f{display:block;height:100%;background:var(--acc);border-radius:4px}
 .br .v{width:42px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:10px;
  padding:13px 15px;font-size:14px;margin:0 0 16px}
 .cta{border:2px solid var(--acc);border-radius:12px;padding:18px 20px;margin:28px 0;background:var(--gnbg)}
 .cta h3{font-size:20px;margin:0 0 8px;letter-spacing:-.4px}
 .cta p{font-size:14.5px;margin-bottom:10px}
-.cta .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;
- font-weight:700;padding:11px 22px;border-radius:9px;font-size:15px}
+.cta .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;
+ font-weight:700;padding:11px 22px;border-radius:9px;font-size:15px;min-height:48px;box-sizing:border-box}
 .cta .fine{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.55}
 .review{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mut);
  border:1px dashed var(--line);border-radius:9px;padding:9px 13px;margin:0 0 16px}
@@ -70,9 +79,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
  margin:26px 0;padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .share-bar .s-label{font-size:13px;color:var(--mut)}
 .share-bar .s-btns{display:flex;flex-wrap:wrap;gap:8px}
-.s-btn{border:1px solid var(--line);background:#fff;border-radius:999px;
+.s-btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;
  padding:7px 14px;font-size:13px;cursor:pointer;color:var(--fg);text-decoration:none;
- display:inline-block;transition:.15s}
+ display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+ box-sizing:border-box;transition:.15s}
 .s-btn:hover{border-color:var(--acc);color:var(--acc)}
 .news-bar{background:var(--soft);border:1px solid var(--line);border-radius:10px;
  padding:18px 20px;margin:26px 0}
@@ -82,23 +92,40 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
 .news-bar input[type=email]{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);
  border-radius:8px;font-size:14px;background:#fff;color:var(--fg)}
 .news-bar .btn{border:none;background:var(--acc);color:#fff;border-radius:8px;
- padding:9px 16px;font-size:14px;cursor:pointer}
+ padding:9px 16px;font-size:14px;cursor:pointer;min-height:48px;box-sizing:border-box}
 .news-msg{margin:10px 0 0;font-size:13px}
 .news-msg.ok{color:#1f8a4c}
 .news-msg.err{color:#c0392b}
+.sig-wrap{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 8px}
+.sig{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.sig .dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:6px}
+.sig.g .dot{background:#1b8a4b}.sig.y .dot{background:#c58a00}.sig.r .dot{background:#c0392b}
+.sig b{display:block;font-size:15px}.sig span{font-size:13.5px;color:var(--mut);line-height:1.6}
+.sig-rule{font-size:12px;color:var(--mut);margin:0 0 20px}
+.sp-row{display:grid;grid-template-columns:104px 1fr 54px;gap:8px;align-items:center;margin:8px 0;font-size:13.5px}
+.sp-track{position:relative;height:16px;background:var(--soft);border-radius:8px}
+.sp-fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.sp-fill.up{background:#ff8a3d}.sp-fill.dn{background:#8fb6f4}
+.sp-avg{position:absolute;left:25%;top:-4px;bottom:-4px;width:2px;background:var(--fg);opacity:.5}
+.sp-v{text-align:right;font-weight:700}
+.sp-axis{font-size:12px;color:var(--mut);margin:0 0 12px}
+.analysis{border:1px solid var(--line);border-radius:14px;padding:4px 18px 10px;margin:24px 0;background:var(--soft)}
+.analysis .a-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--acc);padding:12px 0 2px}
+.analysis h3{font-size:16.5px;margin:18px 0 6px;padding-left:10px;border-left:4px solid var(--acc);line-height:1.4}
+.analysis p{margin:0 0 10px;line-height:1.85;font-size:15.5px}
 @media(prefers-color-scheme:dark){
  :root{--bg:#17181b;--fg:#e6e7ea;--mut:#9aa0a6;--line:#2b2d33;--acc:#57d38c;--soft:#1d1f23;
   --gnbg:#16241c}
  .cta .btn{color:#0b0c0e}
  .news-bar input[type=email]{background:#1d1f23;color:#e6e7ea;border-color:#2b2d33}}
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8415912347860146" crossorigin="anonymous"></script>
+<meta name="robots" content="noindex,follow">
 </head><body>
 <header><div class="wrap">
-<a class="logo" href="/">동네 상권 데이터</a>
-<nav><a href="/지역/">전국 동네</a><a href="/방법론/">숫자 읽는 법</a><a href="https://hub.woolaps.uk/webhook/food-news">요식업 소식</a></nav>
+<a class="logo" href="/"><img src="/favicon.png" width="24" height="24" alt="" style="vertical-align:-5px;margin-right:6px;border-radius:6px">동네맵</a>
+<nav><a href="/지역/">전국 동네</a><a href="/비교/">동네 비교</a><a href="/계산기/손익분기/">손익분기 계산기</a><a href="/방법론/">숫자 읽는 법</a><a href="/소개/">소개·문의</a></nav>
 </div></header>
-<main class="wrap"><h1>서울특별시 양천구</h1><p>동네별 음식점 수입니다. 눌러서 자세히 보십시오.</p><div class="list"><a href="/지역/서울특별시/양천구/목1동/"><b>목1동</b><span>음식점 540개</span></a><a href="/지역/서울특별시/양천구/신정4동/"><b>신정4동</b><span>음식점 519개</span></a><a href="/지역/서울특별시/양천구/신월1동/"><b>신월1동</b><span>음식점 285개</span></a><a href="/지역/서울특별시/양천구/목4동/"><b>목4동</b><span>음식점 266개</span></a><a href="/지역/서울특별시/양천구/신정1동/"><b>신정1동</b><span>음식점 253개</span></a><a href="/지역/서울특별시/양천구/목3동/"><b>목3동</b><span>음식점 238개</span></a><a href="/지역/서울특별시/양천구/목2동/"><b>목2동</b><span>음식점 220개</span></a></div>
+<main class="wrap"><h1>서울특별시 양천구</h1><p>동네별 음식점 수입니다. 눌러서 자세히 보십시오.</p><div class="list"><a href="/지역/서울특별시/양천구/목1동/"><b>목1동</b><span>음식점 540개</span></a><a href="/지역/서울특별시/양천구/신정4동/"><b>신정4동</b><span>음식점 519개</span></a><a href="/지역/서울특별시/양천구/신월1동/"><b>신월1동</b><span>음식점 285개</span></a><a href="/지역/서울특별시/양천구/목4동/"><b>목4동</b><span>음식점 266개</span></a><a href="/지역/서울특별시/양천구/신정1동/"><b>신정1동</b><span>음식점 253개</span></a><a href="/지역/서울특별시/양천구/목3동/"><b>목3동</b><span>음식점 238개</span></a><a href="/지역/서울특별시/양천구/목2동/"><b>목2동</b><span>음식점 220개</span></a><a href="/지역/서울특별시/양천구/신정2동/"><b>신정2동</b><span>음식점 195개</span></a><a href="/지역/서울특별시/양천구/목5동/"><b>목5동</b><span>음식점 183개</span></a><a href="/지역/서울특별시/양천구/신월4동/"><b>신월4동</b><span>음식점 179개</span></a><a href="/지역/서울특별시/양천구/신정3동/"><b>신정3동</b><span>음식점 168개</span></a><a href="/지역/서울특별시/양천구/신정7동/"><b>신정7동</b><span>음식점 147개</span></a><a href="/지역/서울특별시/양천구/신월5동/"><b>신월5동</b><span>음식점 142개</span></a><a href="/지역/서울특별시/양천구/신월7동/"><b>신월7동</b><span>음식점 132개</span></a><a href="/지역/서울특별시/양천구/신월2동/"><b>신월2동</b><span>음식점 107개</span></a><a href="/지역/서울특별시/양천구/신월6동/"><b>신월6동</b><span>음식점 104개</span></a><a href="/지역/서울특별시/양천구/신월3동/"><b>신월3동</b><span>음식점 101개</span></a><a href="/지역/서울특별시/양천구/신정6동/"><b>신정6동</b><span>음식점 75개</span></a></div>
 <div class="cta">
 <h3>사장님, 지난달 시급은 얼마였을까요?</h3>
 <p>20석 한식집을 예로 계산해 보면 — 월 <b>312시간</b> 일하고 시급이 <b>−2,205원</b>으로 나옵니다.
@@ -107,7 +134,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
 <b>월 296만원, 1년이면 3,548만원</b>이 새고 있었습니다.</p>
 <p>매출·임대료·인건비·식자재 매입액만 넣으시면
 <b>어디서 얼마씩 새는지 항목별 금액으로</b> 나옵니다.</p>
-<a class="btn" href="https://hub.woolaps.uk/form/danggeun?tier=BASIC" rel="nofollow">내 가게 진단 신청</a>
+<a class="btn" href="https://hub.woolaps.uk/form/woolaps-diagnosis?tier=BASIC" rel="nofollow">내 가게 진단 신청</a>
+<div class="fine"><b>가격</b> 베이직 2만원 · 프리미엄 5만원 · 3개월 추적 10만원. 이 사이트에서는 결제하지 않습니다. 접수하시면 확인 메일에 무통장 입금 계좌를 안내해 드리고(현금영수증 발급 가능), 질문지 제출과 입금 확인이 끝난 날부터 영업일 기준 베이직 3일·프리미엄 5일 안에 운영자가 검토한 진단서를 보내 드립니다.</div>
 <div class="fine">위 숫자는 20석 한식집을 가정해 계산 엔진으로 돌린 예시입니다. 가게마다 결과가 다릅니다.</div>
 </div>
 <div class="cta reo">
@@ -169,7 +197,7 @@ function woolapsSubscribe(ev){
   }).then(function(res){
     msg.hidden = false;
     if(res.ok && res.data && res.data.ok){
-      msg.textContent = '구독 신청 완료! 확인 메일을 보내드렸어요.';
+      msg.textContent = '구독 신청이 접수되었습니다. 새 소식이 있을 때 알려드릴게요.';
       msg.className = 'news-msg ok';
       form.hidden = true;
     } else {
@@ -188,10 +216,12 @@ function woolapsSubscribe(ev){
 </script>
 </main>
 <footer><div class="wrap">
-<b>자료 출처</b> 소상공인시장진흥공단 상가(상권)정보 · 카카오 로컬 (공개 데이터)<br>
+<b>자료 출처</b> 소상공인시장진흥공단 상가(상권)정보 (공공데이터포털) · 행정안전부 주민등록 인구통계 · 서울 동네는 서울 열린데이터광장 상권분석서비스<br>
 공개 집계만 사용하며 특정 매장의 정보는 담지 않습니다.
 숫자는 원자료 갱신 주기에 따라 실제와 차이가 있을 수 있습니다.<br>
 문의 · 정정 요청을 받습니다. 잘못된 숫자를 알려주시면 고치겠습니다.<br>
-<a href="/소개/">사이트 소개·문의</a> · <a href="/개인정보처리방침/">개인정보처리방침</a> · <a href="https://hub.woolaps.uk/webhook/food-news">요식업 소식</a>
+<a href="/소개/">사이트 소개·문의</a> · <a href="/개인정보처리방침/">개인정보처리방침</a><br>
+우랩(WOO LAP) · 대표 김수민 · 사업자등록번호 517-28-01947 · 통신판매업 신고번호 2026-김해장유-0314
 </div></footer>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}</script>
 </body></html>
