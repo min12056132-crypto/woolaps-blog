@@ -1,0 +1,232 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 동네 vs 옆 동네 비교 | 동네맵</title>
+<meta name="description" content="두 동네의 음식점 수와 업종 구성을 나란히 비교합니다.">
+<link rel="canonical" href="https://woolaps.uk/비교/">
+<meta name="naver-site-verification" content="31aab6b5d0cce6a1e703d7cbe21cede6cfbeed36"><link rel="alternate" type="application/rss+xml" title="동네 상권 데이터" href="/feed.xml">
+<meta property="og:title" content="우리 동네 vs 옆 동네 비교 | 동네맵">
+<meta property="og:description" content="두 동네의 음식점 수와 업종 구성을 나란히 비교합니다.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://woolaps.uk/og-default.png">
+<meta property="og:site_name" content="동네맵">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2a6fdb">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{--bg:#fff;--fg:#1f2024;--mut:#6b7280;--line:#e5e7eb;--acc:#1f4d3a;--soft:#f6f7f9;
+ --amber:#b45309;--gnbg:#f2f8f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.75;
+ font-family:'Pretendard','Malgun Gothic','맑은 고딕',system-ui,sans-serif;
+ -webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:26px}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .logo{font-weight:800;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.3px}
+header nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header nav a{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center;
+ min-height:48px;padding:4px 2px}
+header nav a:hover{color:var(--acc)}
+h1{font-size:27px;line-height:1.34;margin:0 0 6px;letter-spacing:-.5px}
+.loc{color:var(--mut);font-size:14px;margin-bottom:22px}
+h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--acc)}
+p{margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.card{border:1px solid var(--line);border-radius:11px;padding:14px 10px;text-align:center}
+.card .l{font-size:12.5px;color:var(--mut)}
+.card .v{font-size:26px;font-weight:800;line-height:1.15;margin:2px 0;
+ font-variant-numeric:tabular-nums}
+.card .s{font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--soft);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.br{display:flex;align-items:center;gap:9px;margin:5px 0;font-size:14px}
+.br .k{width:118px;text-align:right;color:#33383f;flex:none}
+.br .t{flex:1;background:var(--soft);border-radius:4px;height:17px;overflow:hidden}
+.br .f{display:block;height:100%;background:var(--acc);border-radius:4px}
+.br .v{width:42px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:10px;
+ padding:13px 15px;font-size:14px;margin:0 0 16px}
+.cta{border:2px solid var(--acc);border-radius:12px;padding:18px 20px;margin:28px 0;background:var(--gnbg)}
+.cta h3{font-size:20px;margin:0 0 8px;letter-spacing:-.4px}
+.cta p{font-size:14.5px;margin-bottom:10px}
+.cta .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;
+ font-weight:700;padding:11px 22px;border-radius:9px;font-size:15px;min-height:48px;box-sizing:border-box}
+.cta .fine{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.55}
+.review{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mut);
+ border:1px dashed var(--line);border-radius:9px;padding:9px 13px;margin:0 0 16px}
+.list{display:grid;gap:9px;margin-bottom:22px}
+.list a{display:block;border:1px solid var(--line);border-radius:10px;padding:13px 15px;
+ text-decoration:none;color:var(--fg)}
+.list a:hover{background:var(--soft)}
+.list b{display:block;font-size:16px}
+.list span{color:var(--mut);font-size:13.5px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;
+ font-size:12.5px;color:var(--mut);line-height:1.7}
+.tagline{font-size:14.5px;background:var(--gnbg);border-left:4px solid var(--acc);
+ padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.hero-wrap{display:flex;align-items:center;gap:16px;margin:0 0 20px;flex-wrap:wrap}
+.hero-wrap .donut{flex:none}
+.hero-wrap .cards{flex:1;margin-bottom:0;min-width:220px}
+.cta.reo{border-color:var(--line);background:var(--soft)}
+.cta.reo .btn{background:#1f4d3a}
+.share-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+ margin:26px 0;padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.share-bar .s-label{font-size:13px;color:var(--mut)}
+.share-bar .s-btns{display:flex;flex-wrap:wrap;gap:8px}
+.s-btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;
+ padding:7px 14px;font-size:13px;cursor:pointer;color:var(--fg);text-decoration:none;
+ display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+ box-sizing:border-box;transition:.15s}
+.s-btn:hover{border-color:var(--acc);color:var(--acc)}
+.news-bar{background:var(--soft);border:1px solid var(--line);border-radius:10px;
+ padding:18px 20px;margin:26px 0}
+.news-bar h3{margin:0 0 6px;font-size:16px}
+.news-bar p{margin:0;font-size:13px;color:var(--mut)}
+.news-bar form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.news-bar input[type=email]{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);
+ border-radius:8px;font-size:14px;background:#fff;color:var(--fg)}
+.news-bar .btn{border:none;background:var(--acc);color:#fff;border-radius:8px;
+ padding:9px 16px;font-size:14px;cursor:pointer;min-height:48px;box-sizing:border-box}
+.news-msg{margin:10px 0 0;font-size:13px}
+.news-msg.ok{color:#1f8a4c}
+.news-msg.err{color:#c0392b}
+.sig-wrap{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 8px}
+.sig{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.sig .dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:6px}
+.sig.g .dot{background:#1b8a4b}.sig.y .dot{background:#c58a00}.sig.r .dot{background:#c0392b}
+.sig b{display:block;font-size:15px}.sig span{font-size:13.5px;color:var(--mut);line-height:1.6}
+.sig-rule{font-size:12px;color:var(--mut);margin:0 0 20px}
+.sp-row{display:grid;grid-template-columns:104px 1fr 54px;gap:8px;align-items:center;margin:8px 0;font-size:13.5px}
+.sp-track{position:relative;height:16px;background:var(--soft);border-radius:8px}
+.sp-fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.sp-fill.up{background:#ff8a3d}.sp-fill.dn{background:#8fb6f4}
+.sp-avg{position:absolute;left:25%;top:-4px;bottom:-4px;width:2px;background:var(--fg);opacity:.5}
+.sp-v{text-align:right;font-weight:700}
+.sp-axis{font-size:12px;color:var(--mut);margin:0 0 12px}
+.analysis{border:1px solid var(--line);border-radius:14px;padding:4px 18px 10px;margin:24px 0;background:var(--soft)}
+.analysis .a-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--acc);padding:12px 0 2px}
+.analysis h3{font-size:16.5px;margin:18px 0 6px;padding-left:10px;border-left:4px solid var(--acc);line-height:1.4}
+.analysis p{margin:0 0 10px;line-height:1.85;font-size:15.5px}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#17181b;--fg:#e6e7ea;--mut:#9aa0a6;--line:#2b2d33;--acc:#57d38c;--soft:#1d1f23;
+  --gnbg:#16241c}
+ .cta .btn{color:#0b0c0e}
+ .news-bar input[type=email]{background:#1d1f23;color:#e6e7ea;border-color:#2b2d33}}
+</style>
+<meta name="robots" content="noindex,follow">
+</head><body>
+<header><div class="wrap">
+<a class="logo" href="/"><img src="/favicon.png" width="24" height="24" alt="" style="vertical-align:-5px;margin-right:6px;border-radius:6px">동네맵</a>
+<nav><a href="/지역/">전국 동네</a><a href="/비교/">동네 비교</a><a href="/계산기/손익분기/">손익분기 계산기</a><a href="/방법론/">숫자 읽는 법</a><a href="/소개/">소개·문의</a></nav>
+</div></header>
+<main class="wrap"><h1>우리 동네 vs 옆 동네 비교</h1>
+<p class="sub">동네 두 곳의 음식점 수와 업종 구성을 나란히 봅니다. 공개 데이터 기준이며 개별 검수 전인 동네는 자동 집계입니다.</p>
+<div class="finder"><input id="ca" type="search" placeholder="첫 번째 동네 (예: 역삼1동)" autocomplete="off" style="width:100%;padding:12px;font-size:16px;border:1px solid #d1d5db;border-radius:8px"><div id="ra" class="list" style="margin:8px 0"></div>
+<input id="cb" type="search" placeholder="두 번째 동네 (예: 서교동)" autocomplete="off" style="width:100%;padding:12px;font-size:16px;border:1px solid #d1d5db;border-radius:8px"><div id="rb" class="list" style="margin:8px 0"></div></div>
+<div id="cres"></div>
+<script>
+(function(){var idx=null,pick={a:null,b:null};
+function norm(s){return String(s).replace(/\s+/g,'').toLowerCase()}
+function load(cb){if(idx)return cb();fetch('/search-index.json').then(function(x){return x.json()}).then(function(j){idx=j;cb()})}
+function bind(k,inp,box){var q=document.getElementById(inp),r=document.getElementById(box);
+q.addEventListener('input',function(){var v=norm(q.value);if(!v){r.innerHTML='';return}
+load(function(){var out=[];for(var i=0;i<idx.length&&out.length<6;i++){var d=idx[i];if(norm(d.s+d.g+d.n).indexOf(v)>-1)out.push(i)}
+r.innerHTML=out.map(function(i){var d=idx[i];return '<a href="#" data-i="'+i+'"><b>'+d.n+'</b><span>'+d.s+' '+d.g+'</span></a>'}).join('');
+Array.prototype.forEach.call(r.querySelectorAll('a'),function(a){a.addEventListener('click',function(ev){ev.preventDefault();pick[k]=idx[a.dataset.i];q.value=pick[k].s+' '+pick[k].g+' '+pick[k].n;r.innerHTML='';show()})})})})}
+function row(l,x,y){return '<tr><th>'+l+'</th><td>'+x+'</td><td>'+y+'</td></tr>'}
+function ov(d){if(!d.o)return '뚜렷한 쏠림 없음';var p=d.o.split('|');return p[0]+' '+p[1]+'배'}
+function show(){if(!pick.a||!pick.b)return;var a=pick.a,b=pick.b;
+document.getElementById('cres').innerHTML='<table><tr><th></th><th><a href="'+a.u+'">'+a.n+'</a></th><th><a href="'+b.u+'">'+b.n+'</a></th></tr>'+
+row('위치',a.s+' '+a.g,b.s+' '+b.g)+row('음식점 수',a.c.toLocaleString()+'개',b.c.toLocaleString()+'개')+
+row('1위 업종',a.t+' '+a.tp+'%',b.t+' '+b.tp+'%')+row('상위 3업종 쏠림',a.c3+'%',b.c3+'%')+
+row('전국 평균보다 많은 업종',ov(a),ov(b))+'</table><p class="sub">쏠림이 높을수록 "그 동네는 그거 하는 곳"에 가깝습니다. 숫자만으로 결론 내리지 말고 현장에서 확인하세요.</p>'}
+bind('a','ca','ra');bind('b','cb','rb')})();
+</script>
+<div class="share-bar">
+<span class="s-label">이 정보가 도움이 되셨다면 공유해 주세요</span>
+<div class="s-btns">
+<button type="button" class="s-btn" onclick="woolapsShare()">공유하기</button>
+<a class="s-btn" href="#" onclick="woolapsThreads();return false;">스레드에 올리기</a>
+<button type="button" class="s-btn" onclick="woolapsCopy(this)">링크 복사</button>
+</div>
+</div>
+<script>
+function woolapsShare(){
+  if(navigator.share){
+    navigator.share({title:document.title,url:location.href}).catch(function(){});
+  } else {
+    woolapsCopy(null);
+  }
+}
+function woolapsThreads(){
+  var t = encodeURIComponent(document.title + ' ' + location.href);
+  window.open('https://www.threads.net/intent/post?text=' + t, '_blank');
+}
+function woolapsCopy(btn){
+  navigator.clipboard.writeText(location.href).then(function(){
+    if(btn){ btn.textContent = '복사됨'; setTimeout(function(){ btn.textContent = '링크 복사'; }, 1500); }
+    else { alert('링크를 복사했습니다'); }
+  });
+}
+</script>
+
+<div class="news-bar">
+<h3>새 동네 데이터 소식 받기</h3>
+<p>새로운 동네가 추가되거나 눈에 띄는 인사이트가 있을 때만 이메일로 알려드립니다. 스팸은 없고, 언제든 회신으로 해지할 수 있습니다.</p>
+<form id="newsForm" onsubmit="return woolapsSubscribe(event)">
+<input type="email" name="email" id="newsEmail" placeholder="이메일 주소" required>
+<button type="submit" class="btn">구독하기</button>
+</form>
+<p id="newsMsg" class="news-msg" hidden></p>
+</div>
+<script>
+function woolapsSubscribe(ev){
+  ev.preventDefault();
+  var email = document.getElementById('newsEmail').value;
+  var msg = document.getElementById('newsMsg');
+  var form = document.getElementById('newsForm');
+  var btn = form.querySelector('button');
+  btn.disabled = true; btn.textContent = '처리 중...';
+  fetch('https://hub.woolaps.uk/webhook/blog-newsletter-subscribe', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({email: email, source: location.pathname})
+  }).then(function(r){
+    return r.json().then(function(d){ return {ok: r.ok, data: d}; });
+  }).then(function(res){
+    msg.hidden = false;
+    if(res.ok && res.data && res.data.ok){
+      msg.textContent = '구독 신청이 접수되었습니다. 새 소식이 있을 때 알려드릴게요.';
+      msg.className = 'news-msg ok';
+      form.hidden = true;
+    } else {
+      msg.textContent = (res.data && res.data.message) || '오류가 발생했습니다. 잠시 후 다시 시도해주세요.';
+      msg.className = 'news-msg err';
+      btn.disabled = false; btn.textContent = '구독하기';
+    }
+  }).catch(function(){
+    msg.hidden = false;
+    msg.textContent = '네트워크 오류입니다. 잠시 후 다시 시도해주세요.';
+    msg.className = 'news-msg err';
+    btn.disabled = false; btn.textContent = '구독하기';
+  });
+  return false;
+}
+</script>
+</main>
+<footer><div class="wrap">
+<b>자료 출처</b> 소상공인시장진흥공단 상가(상권)정보 (공공데이터포털) · 행정안전부 주민등록 인구통계 · 서울 동네는 서울 열린데이터광장 상권분석서비스<br>
+공개 집계만 사용하며 특정 매장의 정보는 담지 않습니다.
+숫자는 원자료 갱신 주기에 따라 실제와 차이가 있을 수 있습니다.<br>
+문의 · 정정 요청을 받습니다. 잘못된 숫자를 알려주시면 고치겠습니다.<br>
+<a href="/소개/">사이트 소개·문의</a> · <a href="/개인정보처리방침/">개인정보처리방침</a><br>
+우랩(WOO LAP) · 대표 김수민 · 사업자등록번호 517-28-01947 · 통신판매업 신고번호 2026-김해장유-0314
+</div></footer>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}</script>
+</body></html>
