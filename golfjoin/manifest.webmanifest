@@ -1,0 +1,18 @@
+{
+  "name": "골프조인 말로 예약",
+  "short_name": "골프조인",
+  "description": "말로 조건을 말하면 맞는 골프 조인 티를 찾아 주는 예약 화면",
+  "id": "/golfjoin/",
+  "start_url": "/golfjoin/?src=home",
+  "scope": "/golfjoin/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14532d",
+  "theme_color": "#14532d",
+  "lang": "ko",
+  "icons": [
+    {"src": "/golfjoin/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/golfjoin/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/golfjoin/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

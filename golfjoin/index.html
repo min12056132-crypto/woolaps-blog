@@ -5,11 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>골프조인 음성 예약 시안</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://woolaps.uk/golfjoin/">
+<link rel="manifest" href="/golfjoin/manifest.webmanifest">
+<meta name="theme-color" content="#14532d">
+<link rel="apple-touch-icon" href="/golfjoin/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/golfjoin/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="골프조인">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#0f1a13);--ink:light-dark(#14201a,#eef3ee);--soft:light-dark(#55635a,#a9b8ad);--card:light-dark(#ffffff,#18271d);--line:light-dark(#dcd6c4,#2b3d31);--green:#14532d;--green2:light-dark(#1f7a43,#3fa66a);--flag:#e23b2e;--sand:light-dark(#efe3c2,#3a3322)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#f4f1e8;--ink:#14201a;--soft:#55635a;--card:#ffffff;--line:#dcd6c4;--green2:#1f7a43;--sand:#efe3c2}}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:2px solid var(--flag);border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:16px}
+.bar.ok{border-color:var(--green2)}
+.bar p{margin:0;flex:1 1 220px}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--flag);color:#fff;padding:0 16px;min-height:44px;cursor:pointer}
+.bar.ok button{background:var(--green2)}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--soft)}
+.agree input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--green);color:#fff;padding:22px 16px 76px;position:relative;overflow:hidden}
@@ -72,6 +89,8 @@ button.ghost{font:inherit;font-size:18px;border:2px solid var(--line);border-rad
 <svg class="hill" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q100 10 200 34 T400 28 V70 H0Z" fill="var(--bg)"/><line x1="318" y1="6" x2="318" y2="34" stroke="#fff" stroke-width="2"/><path d="M318 6 L340 12 L318 18Z" fill="#e23b2e"/></svg>
 </header>
 <main>
+<div class="bar" id="inapp" hidden><p id="inappMsg"></p><button type="button" id="inappBtn" hidden>브라우저로 열기</button></div>
+<div class="bar ok" id="install" hidden><p id="installMsg">홈 화면에 골프조인 아이콘을 만들어 두면 앱처럼 바로 열 수 있어요.</p><button type="button" id="installBtn" hidden>홈 화면에 추가</button></div>
 <section class="ask">
 <button id="mic" type="button" aria-label="눌러서 말하기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-12 0H4.2a7.8 7.8 0 0 0 6.9 7.7V22h1.8v-2.8a7.8 7.8 0 0 0 6.9-7.7Z"/></svg></button>
 <div class="status" id="status">눌러서 말하기</div>
@@ -883,6 +902,8 @@ const SAMPLE = {
   }
  ]
 };
+const SAMPLE_DATA = true;          // 뮤즈 티로 바꾸면 false
+const REQUEST_URL = ''; // 예약 요청 받는 구글 Apps Script 웹 앱 주소(…/exec). 비어 있으면 전송 안 함
 
 /* ★★★ 뮤즈 연동 자리: 여기만 바꾸면 됩니다 ★★★
    반환 형식: [{id, date:'YYYY-MM-DD', time:'HH:MM', region, course, remaining, greenFee, note}]
@@ -953,17 +974,37 @@ $('list').addEventListener('click', e => {
     <label for="bName">이름</label><input id="bName" autocomplete="name">
     <label for="bPhone">연락처</label><input id="bPhone" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678">
     <label for="bPeople">인원</label><select id="bPeople" style="font:inherit;font-size:18px;width:100%;min-height:52px;border-radius:14px;padding:0 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)">${opts}</select>
+    <label class="agree"><input type="checkbox" id="bAgree"><span>예약 연락을 위해 이름·연락처·인원·고른 티를 받습니다. 예약 확인에만 쓰고 3개월 뒤 지웁니다. 동의하지 않으면 요청할 수 없어요.</span></label>
+    <div class="hp" aria-hidden="true"><label for="bWeb">비워 두세요</label><input id="bWeb" tabindex="-1" autocomplete="off"></div>
     <div class="err" id="bErr"></div>
     <div class="row"><button type="button" class="ghost" id="bCancel">닫기</button><button type="submit" class="go">요청 보내기</button></div>
     </form>`;
   $('dlg').showModal();
   $('bCancel').onclick = () => $('dlg').close();
-  $('bookForm').onsubmit = ev => {
+  $('bookForm').onsubmit = async ev => {
     ev.preventDefault();
     const name = $('bName').value.trim(), phone = $('bPhone').value.replace(/[\s-]/g, '');
     if (!name) { $('bErr').textContent = '이름을 적어 주세요'; return; }
     if (!/^01[016789]\d{7,8}$/.test(phone)) { $('bErr').textContent = '연락처를 010-1234-5678 형식으로 적어 주세요'; return; }
-    $('dlgBody').innerHTML = `<div class="done"><b>요청 화면까지 확인됐어요</b>시안입니다. 실제로 전송·예약·결제되지 않았습니다.</div><div class="row"><button type="button" class="go" id="bOk">확인</button></div>`;
+    if (!$('bAgree').checked) { $('bErr').textContent = '개인정보 안내에 동의해 주세요'; return; }
+    if (!REQUEST_URL) {
+      $('dlgBody').innerHTML = `<div class="done"><b>요청 접수를 준비하고 있어요</b>지금은 시안이라 요청이 전송되지 않았어요.</div><div class="row"><button type="button" class="go" id="bOk">확인</button></div>`;
+      $('bOk').onclick = () => $('dlg').close(); return;
+    }
+    const btn = ev.submitter || $('bookForm').querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = '보내는 중…'; $('bErr').textContent = '';
+    const payload = { name, phone, people: +$('bPeople').value, agree: true, website: $('bWeb').value,
+      kind: SAMPLE_DATA ? '시안(예시 티)' : '요청', query: $('q').value.trim(),
+      tee: { id: t.id, date: t.date, time: t.time, region: t.region, course: t.course } };
+    let ok = false;
+    try {
+      const res = await fetch(REQUEST_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      const j = await res.json().catch(() => ({}));
+      ok = !!j.ok;
+      if (!ok && j.error === 'too_many') { $('bErr').textContent = '잠시 뒤에 다시 보내 주세요'; }
+    } catch (e) { ok = false; }
+    if (!ok) { btn.disabled = false; btn.textContent = '요청 보내기'; if (!$('bErr').textContent) $('bErr').textContent = '보내지 못했어요. 잠시 뒤 다시 눌러 주세요'; return; }
+    $('dlgBody').innerHTML = `<div class="done"><b>예약 요청을 받았어요</b>매니저가 확인하고 연락드려요.${SAMPLE_DATA ? '<br>지금 목록은 예시 티라 실제 자리와 다를 수 있어요.' : ''}</div><div class="row"><button type="button" class="go" id="bOk">확인</button></div>`;
     $('bOk').onclick = () => $('dlg').close();
   };
 });
@@ -1014,6 +1055,59 @@ function startSR() {
   };
   rec.onend = () => { const t = finalText.trim(); if (listening) micOff('눌러서 말하기'); if (t) { $('q').value = t; run(t); } };
   try { rec.start(); } catch (e) { micOff('음성을 시작하지 못했어요. 글로 적어 주세요'); }
+}
+
+/* 밴드·카톡 같은 앱 안 브라우저 안내 */
+const UA = navigator.userAgent || '';
+const isAndroid = /Android/i.test(UA), isIOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const inApp = (() => {
+  if (/KAKAOTALK/i.test(UA)) return '카카오톡';
+  if (/BAND\//i.test(UA) || /\bBAND\b/.test(UA)) return '밴드';
+  if (/NAVER\(inapp/i.test(UA)) return '네이버 앱';
+  if (/Instagram/i.test(UA)) return '인스타그램';
+  if (/FBAN|FBAV/i.test(UA)) return '페이스북';
+  if (/Line\//i.test(UA)) return '라인';
+  if (/DaumApps/i.test(UA)) return '다음 앱';
+  if (/; wv\)/.test(UA) && isAndroid) return '앱';
+  return '';
+})();
+const here = location.href.split('#')[0];
+if (inApp) {
+  $('inapp').hidden = false;
+  if (inApp === '카카오톡') {
+    $('inappMsg').textContent = '카카오톡 안에서는 마이크가 안 될 수 있어요. 아래 버튼을 누르면 휴대폰 브라우저로 열려요.';
+    $('inappBtn').hidden = false;
+    $('inappBtn').onclick = () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here); };
+  } else if (isAndroid) {
+    $('inappMsg').textContent = inApp + ' 안에서는 마이크가 안 될 수 있어요. 아래 버튼을 누르면 크롬으로 열려요.';
+    $('inappBtn').hidden = false;
+    $('inappBtn').onclick = () => { const u = new URL(here); location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(here) + ';end'; };
+  } else {
+    $('inappMsg').textContent = inApp + ' 안에서는 마이크가 안 될 수 있어요. 화면 오른쪽 위나 아래의 ··· 메뉴에서 "Safari로 열기"를 눌러 주세요.';
+  }
+}
+
+/* 홈 화면에 추가 */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let deferred = null;
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferred = e;
+  if (!standalone && !inApp) { $('install').hidden = false; $('installBtn').hidden = false; }
+});
+$('installBtn').addEventListener('click', async () => {
+  if (!deferred) return;
+  deferred.prompt();
+  const r = await deferred.userChoice.catch(() => null);
+  deferred = null; $('installBtn').hidden = true;
+  $('installMsg').textContent = r && r.outcome === 'accepted' ? '홈 화면에 골프조인 아이콘이 생겼어요.' : '나중에 브라우저 메뉴의 "홈 화면에 추가"로도 만들 수 있어요.';
+});
+addEventListener('appinstalled', () => { $('install').hidden = true; });
+if (!standalone && !inApp && isIOS) {
+  $('install').hidden = false;
+  $('installMsg').textContent = '아래쪽 공유 버튼(네모에 위 화살표)을 누르고 "홈 화면에 추가"를 고르면 골프조인 아이콘이 생겨요.';
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('/golfjoin/sw.js', { scope: '/golfjoin/' }).catch(() => {});
 }
 
 loadTees().then(t => { tees = t; }).catch(() => { $('list').innerHTML = '<div class="msg">티 목록을 불러오지 못했어요.</div>'; });
